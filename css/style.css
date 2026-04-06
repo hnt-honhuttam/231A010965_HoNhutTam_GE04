@@ -1,0 +1,147 @@
+/* ========================================= */
+/* 1. CSS VARIABLES (CHẾ ĐỘ SÁNG / TỐI)      */
+/* ========================================= */
+:root {
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-color: #1c1e21;
+    --text-muted: #65676b;
+    --primary-color: #e50914; /* Đỏ phong cách Netflix */
+    --border-color: #ced0d4;
+    --shadow: 0 4px 6px rgba(0,0,0,0.1);
+    --hover-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #f5f5f5;
+    --text-muted: #b3b3b3;
+    --border-color: #333333;
+    --shadow: 0 4px 6px rgba(255,255,255,0.05);
+    --hover-shadow: 0 10px 20px rgba(229, 9, 20, 0.3);
+}
+
+/* ========================================= */
+/* 2. RESET & CƠ BẢN                         */
+/* ========================================= */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body { background-color: var(--bg-color); color: var(--text-color); }
+
+/* ========================================= */
+/* 3. HEADER & MENU                          */
+/* ========================================= */
+.header {
+    display: flex; justify-content: space-between; align-items: center;
+    background-color: var(--card-bg); padding: 15px 30px;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky; top: 0; z-index: 100;
+}
+.logo { font-size: 24px; font-weight: bold; color: var(--primary-color); }
+.main-menu a {
+    text-decoration: none; color: var(--text-color);
+    margin: 0 15px; font-weight: 600;
+}
+.main-menu a:hover, .main-menu a.active { color: var(--primary-color); }
+
+#theme-toggle {
+    background: transparent; border: 2px solid var(--border-color);
+    color: var(--text-color); padding: 8px 15px;
+    border-radius: 20px; cursor: pointer; font-weight: bold;
+}
+#theme-toggle:hover { border-color: var(--primary-color); }
+
+/* ========================================= */
+/* 4. LAYOUT CHÍNH (CSS GRID)                */
+/* ========================================= */
+.layout-container {
+    display: grid;
+    grid-template-columns: 300px 1fr; /* Sidebar 300px, Main tự giãn */
+    gap: 30px; padding: 30px; max-width: 1400px; margin: 0 auto;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: var(--card-bg); padding: 20px;
+    border-radius: 12px; border: 1px solid var(--border-color);
+    height: fit-content;
+}
+.filter-group { margin-bottom: 25px; }
+.filter-group h3 { margin-bottom: 15px; font-size: 16px; }
+
+#search-input {
+    width: 100%; padding: 12px;
+    background-color: var(--bg-color); color: var(--text-color);
+    border: 1px solid var(--border-color); border-radius: 8px; outline: none;
+}
+#search-input:focus { border-color: var(--primary-color); }
+
+.checkbox-container label {
+    display: block; margin-bottom: 10px; cursor: pointer; font-size: 15px;
+}
+.checkbox-container input { margin-right: 8px; cursor: pointer; accent-color: var(--primary-color);}
+
+/* Khu vực hiển thị (Movie Cards) */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+.movie-card {
+    background-color: var(--card-bg); border-radius: 12px;
+    overflow: hidden; cursor: pointer; border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.movie-card:hover {
+    transform: translateY(-8px) scale(1.02); /* Phóng to nhẹ và đẩy lên */
+    box-shadow: var(--hover-shadow);
+}
+.movie-card img {
+    width: 100%; height: 320px; object-fit: cover;
+}
+.movie-info { padding: 15px; text-align: center; }
+.movie-info h4 { font-size: 16px; margin-bottom: 5px; }
+.movie-info p { color: var(--text-muted); font-size: 14px; }
+
+/* ========================================= */
+/* 5. MODAL CHI TIẾT PHIM                    */
+/* ========================================= */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000; opacity: 1; visibility: visible;
+    transition: all 0.3s ease;
+}
+.modal.hidden { opacity: 0; visibility: hidden; }
+
+.modal-content {
+    background-color: var(--card-bg); width: 90%; max-width: 800px;
+    border-radius: 12px; padding: 30px; position: relative;
+}
+.close-btn {
+    position: absolute; top: 15px; right: 20px; font-size: 28px;
+    cursor: pointer; color: var(--text-muted);
+}
+.close-btn:hover { color: var(--primary-color); }
+
+.modal-body { display: flex; gap: 30px; }
+.modal-body img { width: 300px; border-radius: 8px; object-fit: cover; box-shadow: var(--shadow); }
+.modal-details h2 { color: var(--primary-color); margin-bottom: 10px; font-size: 28px; }
+.modal-details p { margin-bottom: 10px; font-size: 16px; line-height: 1.6; }
+.modal-details strong { color: var(--text-color); }
+
+/* ========================================= */
+/* 6. RESPONSIVE                             */
+/* ========================================= */
+@media (max-width: 768px) {
+    .layout-container { grid-template-columns: 1fr; } /* Tablet/Mobile dồn 1 cột */
+    .header { flex-direction: column; gap: 15px; text-align: center; }
+    .modal-body { flex-direction: column; align-items: center; }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Mô tả bài làm | Hồ Nhựt Tâm</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🎬 MovieApp</div>
+        <nav class="main-menu">
+            <a href="index.html">Trang chủ phim</a>
+            <a href="231A010965_Tam_bt34.html">Kết quả BT 34</a>
+            <a href="mota.html" class="active">Mô tả cách làm</a>
+        </nav>
+    </header>
+
+    <div class="layout-container" style="display: block; max-width: 900px; background: var(--card-bg); margin-top: 30px; border-radius: 12px; box-shadow: var(--shadow);">
+        <h1 style="color: var(--primary-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px;">MÔ TẢ CÁCH LÀM ĐỀ THI GE04</h1>
+        
+        <h3 style="margin: 15px 0;">1. Giao diện (CSS Grid & Theme)</h3>
+        <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 15px;">
+            - Sử dụng `display: grid; grid-template-columns: 300px 1fr;` để chia bố cục Sidebar và Main Content.<br>
+            - Sử dụng CSS Variables (biến `:root`) kết hợp với class `body.dark-mode` để thay đổi toàn bộ bảng màu mượt mà.
+        </p>
+
+        <h3 style="margin: 15px 0;">2. Logic Lọc dữ liệu (Javascript)</h3>
+        <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 15px;">
+            - **Checkbox động:** Sử dụng `Set` để trích xuất các mảng thể loại duy nhất từ Object Movies, tự động gen HTML thay vì gõ cứng.<br>
+            - **Lọc tích hợp:** Viết hàm `runFilter()` để bắt đồng thời giá trị của ô Input và Array của Checkbox đang check. Trả về true nếu thỏa mãn CẢ HAI.
+        </p>
+
+        <h3 style="margin: 15px 0;">3. Tối ưu Hiệu năng (Debounce)</h3>
+        <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 15px;">
+            - Ô tìm kiếm được bọc qua hàm `debounce(runFilter, 400)`. Sử dụng cơ chế `clearTimeout` để trì hoãn việc chạy vòng lặp filter cho đến khi người dùng ngừng gõ phím 400ms, giúp tiết kiệm bộ nhớ RAM của trình duyệt.
+        </p>
+
+        <h3 style="margin: 15px 0;">4. Nén ảnh và Deploy</h3>
+        <p style="color: var(--text-muted); line-height: 1.6;">
+            - Các poster phim đã được tải xuống và đi qua công cụ **TinyPNG** để giảm dung lượng file xuống thấp nhất.<br>
+            - Mã nguồn được Push lên kho lưu trữ và sử dụng **GitHub Pages** để publish tự động.
+        </p>
+    </div>
+</body>
+</html>
